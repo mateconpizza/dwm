@@ -1332,6 +1332,27 @@ loadxrdb()
 }
 
 void
+fitscratch(Client *c)
+{
+	Monitor *m = c->mon;
+	unsigned int i;
+
+	for (i = 0; i < LENGTH(scratchpads); i++) {
+		if (!(c->tags & SPTAG(i)))
+			continue;
+        int w = c->w + 2 * c->bw;
+        int h = c->h + 2 * c->bw;
+        if (scratchpads[i].cols > 0) {
+            w = m->ww * MIN(scratchpads[i].cols / REFCOLS, 0.95f);
+            h = m->wh * MIN(scratchpads[i].rows / REFROWS, 0.95f);
+        }
+        resize(c, m->wx + (m->ww - w) / 2, m->wy + (m->wh - h) / 2,
+            w - 2 * c->bw, h - 2 * c->bw, 0);
+		return;
+	}
+}
+
+void
 manage(Window w, XWindowAttributes *wa)
 {
 	Client *c, *t = NULL;
@@ -1412,6 +1433,8 @@ manage(Window w, XWindowAttributes *wa)
 		unfocus(selmon->sel, 0);
 	c->mon->sel = c;
 	arrange(c->mon);
+	if ((c->tags & SPTAGMASK) && ISVISIBLE(c))
+        fitscratch(c);
 	XMapWindow(dpy, c->win);
 	focus(NULL);
 }

@@ -1,5 +1,7 @@
 // tagsrules.h
 
+#include <stddef.h>
+
 #define TERMCLASS "St"
 
 static const Rule rules[] = {
@@ -57,6 +59,7 @@ static const Rule rules[] = {
     { "Dragon-drop",        "dragon-drop",      NULL,                   ~0,         0,          0,          -1 },
     { "Gcr-prompter",       "gcr-prompter",     NULL,                   0,          1,          1,          -1 },
     { "zenity",             "zenity",           NULL,                   0,          1,          1,          -1 },
+    { "eden",               "eden",             NULL,                   1 << 6,     0,          0,          -1 },
 
     /* ------------------------------------------------------------------------------------------------ */
     /*                                              SCRATCHPADS                                         */
@@ -78,7 +81,7 @@ static const Rule rules[] = {
     { NULL,                 "spdefine",     NULL,               SPTAG(13),  1,          1,          -1 },
     { NULL,                 "spdefinees",   NULL,               SPTAG(14),  1,          1,          -1 },
     { NULL,                 "spmixer",      NULL,               SPTAG(15),  1,          1,          -1 },
-    { NULL,                 "spmail",       NULL,               SPTAG(16),  1,          0,          -1 },
+    { NULL,                 "spmail",       NULL,               SPTAG(16),  1,          1,          -1 },
     { NULL,                 "sptwitch",     NULL,               SPTAG(17),  1,          1,          -1 },
     { NULL,                 "spswitch",     NULL,               SPTAG(18),  1,          1,          -1 },
     { NULL,                 "sptrans",      "term-trans.sh",    0,          1,          1,          -1 },
