@@ -15,11 +15,10 @@ static const unsigned int snap      = 32;       /* snap pixel */
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
 static const char *fonts[]          = {
-    "MapleMono NF:size=10:antialias=true:autohint=true",
+    "Maple Mono NF:size=10:antialias=true:autohint=true:hinting=true:hintstyle=hintslight",
     "RobotoMono Nerd Font:size=10:antialias=true:autohint=true",
     "Material:size=12:antialias=true:autohint=true",
     "FontAwesome:size=14:antialias=true:autohint=true",
-    "Font Awesome 5 Free:size=14:antialias=true:autohint=true",
     "Weather Icons:size=10:antialias=true:autohint=true"
 };
 static const char dmenufont[]       = "Maple Mono NF:size=10:antialias=true:autohint=true";
@@ -171,6 +170,9 @@ static const Key keys[] = {
     { MODKEY|ShiftMask,             XK_x,       togglescratch,  {.ui = SP_NEWS } },
     { SUPERMODKEY|ShiftMask,        XK_y,       togglescratch,  {.ui = SP_HTOP } },
     { SUPERMODKEY,                  XK_n,       togglescratch,  {.ui = SP_MARKS } },
+    { SUPERMODKEY|ShiftMask,        XK_n,       togglescratch,  {.ui = SP_NEOMUTT } },
+    { SUPERMODKEY,                  XK_t,       togglescratch,  {.ui = SP_TWITCH } },
+    { SUPERMODKEY,                  XK_g,       togglescratch,  {.ui = SP_SWITCH } },
     { SUPERMODKEY,                  XK_c,       togglescratch,  {.ui = SP_CALC } },
     { SUPERMODKEY,                  XK_i,       togglescratch,  {.ui = SP_CHAT } },
     { SUPERMODKEY,                  XK_o,       togglescratch,  {.ui = SP_SHARE } },

@@ -17,15 +17,13 @@ static const Rule rules[] = {
     /* ------------------------------------------------------------------------------------------------ */
     /* class                instance            title               tags mask   iscentered  isfloating  monitor */
     { "qutebrowser",        NULL,               NULL,                   1 << 8,     0,          0,          -1 },
-    { "Firefox",            NULL,               NULL,                   1 << 8,     0,          0,          -1 },
-    { "Firefox",            NULL,               "About Mozilla Firefox",1 << 8,     1,          1,          -1 },
-    { "floorp",             NULL,               NULL,                   1 << 8,     0,          0,          -1 },
-    { "floorp",             NULL,               "About Ablaze",         1 << 8,     1,          1,          -1 },
-    { "icecat-default",     NULL,               NULL,                   1 << 8,     0,          0,          -1 },
-    { "icecat-default",     NULL,               "About GNU IceCat",     1 << 8,     1,          1,          -1 },
-    { "zen",                NULL,               NULL,                   1 << 8,     0,          0,          -1 },
-    { "zen",                NULL,               "About Zen Browser",    1 << 8,     1,          1,          -1 },
-    { "Chromium",           "web.whatsapp.com", "web.whatsapp.com",     1 << 6,     0,          0,          -1 },
+    { "firefox",            "Navigator",        NULL,                   1 << 8,     0,          0,          -1 },
+    { "firefox",            "Navigator",        "About Mozilla Firefox",1 << 8,     1,          1,          -1 },
+    { "firefox",            "Toolkit",          "Picture-in-Picture",   1 << 5,     0,          0,          -1 },
+    { "librewolf",          "Navigator",        NULL,                   1 << 8,     0,          0,          -1 },
+    { "librewolf",          "Navigator",        "About Mozilla Firefox",1 << 8,     1,          1,          -1 },
+    { "librewolf",          "Toolkit",          "Picture-in-Picture",   1 << 5,     0,          0,          -1 },
+    { "electron",           "electron",         "WhatsApp",             1 << 6,     0,          0,          -1 },
     { "Chromium",           "chromium",         NULL,                   1 << 7,     0,          0,          -1 },
     { "Tor Browser",        NULL,               NULL,                   1 << 7,     0,          0,          -1 },
     { "Tor Browser",        NULL,               "About Tor Browser",    1 << 7,     1,          1,          -1 },
@@ -38,7 +36,7 @@ static const Rule rules[] = {
     { "Gimp",               NULL,               NULL,                   0,          0,          1,          -1 },
     { "TelegramDesktop",    NULL,               NULL,                   1 << 6,     0,          0,          -1 },
     { "WhatsApp",           "whatsapp",         "WhatsApp",             1 << 6,     0,          0,          -1 },
-    { "Signal",             NULL,               NULL,                   1 << 6,     0,          0,          -1 },
+    { "signal",             "signal",           NULL,                   1 << 6,     0,          0,          -1 },
     { "mpv",                NULL,               NULL,                   1 << 5,     0,          0,          -1 },
     { "tidal-hifi",         "tidal-hifi",       NULL,                   1 << 3,     0,          0,          -1 },
     { "obs",                "obs",              NULL,                   1 << 4,     0,          0,          -1 },
@@ -58,6 +56,7 @@ static const Rule rules[] = {
     { "Nsxiv",              "fontpreview",      NULL,                   0,          0,          0,          -1 },
     { "Dragon-drop",        "dragon-drop",      NULL,                   ~0,         0,          0,          -1 },
     { "Gcr-prompter",       "gcr-prompter",     NULL,                   0,          1,          1,          -1 },
+    { "zenity",             "zenity",           NULL,                   0,          1,          1,          -1 },
 
     /* ------------------------------------------------------------------------------------------------ */
     /*                                              SCRATCHPADS                                         */
@@ -79,6 +78,10 @@ static const Rule rules[] = {
     { NULL,                 "spdefine",     NULL,               SPTAG(13),  1,          1,          -1 },
     { NULL,                 "spdefinees",   NULL,               SPTAG(14),  1,          1,          -1 },
     { NULL,                 "spmixer",      NULL,               SPTAG(15),  1,          1,          -1 },
+    { NULL,                 "spmail",       NULL,               SPTAG(16),  1,          0,          -1 },
+    { NULL,                 "sptwitch",     NULL,               SPTAG(17),  1,          1,          -1 },
+    { NULL,                 "spswitch",     NULL,               SPTAG(18),  1,          1,          -1 },
     { NULL,                 "sptrans",      "term-trans.sh",    0,          1,          1,          -1 },
+    { NULL,                 "spmarkdown",   NULL,               0,          1,          1,          -1 },
     { "spfloat",            "spfloat",      NULL,               0,          1,          1,          -1 },
 };

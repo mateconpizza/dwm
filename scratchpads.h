@@ -25,6 +25,9 @@ const char *spcmd12[] = {TERMINAL, "-n", "sptranses", "-g", "120x30", "-e", SHEL
 const char *spcmd13[] = {TERMINAL, "-n", "spdefine", "-g", "120x30", "-e", SHELL, "-ic", "define", NULL };
 const char *spcmd14[] = {TERMINAL, "-n", "spdefinees", "-g", "120x30", "-e", SHELL, "-ic", "define es:", NULL };
 const char *spcmd15[] = {TERMINAL, "-n", "spmixer", "-c", "spmixer", "-g", "120x25", "-e", "ncpamixer", NULL};
+const char *spcmd16[] = {TERMINAL, "-n", "spmail", "-c", "spmail", "-e", SHELL, "-c", "padneomutt", NULL };
+const char *spcmd17[] = {TERMINAL, "-n", "sptwitch", "-c", "sptwitch", "-g", "120x18", "-e", SHELL, "-c", "pt", NULL };
+const char *spcmd18[] = {TERMINAL, "-n", "spswitch", "-c", "spswitch", "-g", "119x19+151+177", "-i", "-e", SHELL, "-c", "games", NULL };
 static Sp scratchpads[] = {
     /* name          cmd  */
     {"spterm",      spcmd0},    // simple terminal
@@ -43,6 +46,9 @@ static Sp scratchpads[] = {
     {"sptranses",   spcmd13},   // define 'en' | interactive shell
     {"sptranses",   spcmd14},   // define 'es' | interactive shell
     {"spmixer",     spcmd15},   // ncurses PulseAudio Mixer
+    {"spmail",      spcmd16},   // neomutt
+    {"sptwitch",    spcmd17},   // pytwitch
+    {"spswitch",    spcmd18},   // switch games
 };
 
 enum {
@@ -62,5 +68,8 @@ enum {
     SP_DEFINE,
     SP_DEFINEES,
     SP_MIXER,
+    SP_NEOMUTT,
+    SP_TWITCH,
+    SP_SWITCH,
 };
 
