@@ -2293,7 +2293,6 @@ togglescratch(const Arg *arg)
 			arrange(selmon);
 		}
 		if (ISVISIBLE(c)) {
-			fitscratch(c);
 			focus(c);
 			restack(selmon);
 		}
