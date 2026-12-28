@@ -182,6 +182,8 @@ static const Key keys[] = {
     { SUPERMODKEY|ShiftMask,        XK_e,       togglescratch,  {.ui = SP_TRANSES } },
     { SUPERMODKEY,                  XK_d,       togglescratch,  {.ui = SP_DEFINE } },
     { SUPERMODKEY|ShiftMask,        XK_m,       togglescratch,  {.ui = SP_MIXER } },
+    { SUPERMODKEY,                  XK_Insert,  togglescratch,  {.ui = SP_CLIP} },
+
     TAGKEYS(                        XK_1,                      0)
     TAGKEYS(                        XK_2,                      1)
     TAGKEYS(                        XK_3,                      2)
