@@ -121,6 +121,7 @@ struct Client {
 	Client *snext;
 	Monitor *mon;
 	Window win;
+	int fitx, fity, fitw, fith;
 };
 
 typedef struct {
@@ -249,6 +250,7 @@ static void tagmon(const Arg *arg);
 static void tile(Monitor *m);
 static void togglebar(const Arg *arg);
 static void togglefloating(const Arg *arg);
+static void fitscratch(Client *c);
 static void togglescratch(const Arg *arg);
 static void togglesticky(const Arg *arg);
 static void toggletag(const Arg *arg);
@@ -1346,6 +1348,10 @@ fitscratch(Client *c)
             w = m->ww * MIN(scratchpads[i].cols / REFCOLS, 0.95f);
             h = m->wh * MIN(scratchpads[i].rows / REFROWS, 0.95f);
         }
+        c->fitx = m->wx;
+        c->fity = m->wy;
+        c->fitw = m->ww;
+        c->fith = m->wh;
         resize(c, m->wx + (m->ww - w) / 2, m->wy + (m->wh - h) / 2,
             w - 2 * c->bw, h - 2 * c->bw, 0);
 		return;
@@ -2294,6 +2300,9 @@ togglescratch(const Arg *arg)
 		}
 		if (ISVISIBLE(c)) {
 			focus(c);
+            if (c->fitx != c->mon->wx || c->fity != c->mon->wy ||
+                c->fitw != c->mon->ww || c->fith != c->mon->wh)
+                fitscratch(c);
 			restack(selmon);
 		}
 	} else {
